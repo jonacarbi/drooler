@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dabc-wallet-analyzer"
+version = "1.0.0"
+description = "Professional analyzer for Drooling Ape Bus Club (DABC) assets"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Jonathan Carbiere", email = "102275916+jonacarbi@users.noreply.github.com"}
+]
+keywords = ["bitcoin", "counterparty", "nft", "blockchain", "cryptocurrency", "wallet", "analysis", "dabc"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Financial and Insurance Industry", 
+    "Topic :: Office/Business :: Financial",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jonacarbi/drooler"
+Documentation = "https://github.com/jonacarbi/drooler/tree/main/docs"
+Repository = "https://github.com/jonacarbi/drooler.git"
+"Bug Tracker" = "https://github.com/jonacarbi/drooler/issues"
+
+[project.scripts]
+dabc-analyzer = "dabc_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["data/dabc_assets.txt"]
